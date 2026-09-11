@@ -1,0 +1,108 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(headroom:*)",
+      "Bash(~/.local/bin/headroom:*)",
+      "Bash($HOME/.local/bin/headroom:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -n --rawfile content '$HOME/Documents/Segundo cérebro/00 Índice/Índice Mestre.md' '{hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:(\"# Segundo Cérebro (memória de longo prazo — lida automaticamente)\\n\\n\"+$content)}}' 2>/dev/null || true",
+            "timeout": 10,
+            "statusMessage": "Lendo Segundo Cérebro..."
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/bin/graphify hook-guard search"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/bin/graphify hook-guard read"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/Developer/Claude-Code-Remote/claude-hook-notify.js completed",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/Developer/Claude-Code-Remote/claude-hook-notify.js waiting",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/edvid-sync.sh",
+            "timeout": 60,
+            "statusMessage": "Sincronizando edvid..."
+          }
+        ]
+      }
+    ]
+  },
+  "theme": "dark",
+  "enabledPlugins": {
+    "claude-mem@thedotmack": true,
+    "code-review@claude-plugins-official": true
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787",
+    "ENABLE_TOOL_SEARCH": "true"
+  }
+}
