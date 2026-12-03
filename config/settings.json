@@ -1,9 +1,27 @@
 {
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787",
+    "ENABLE_TOOL_SEARCH": "true",
+    "NODE_EXTRA_CA_CERTS": "~/.omniroute/mitm/server.crt"
+  },
   "permissions": {
     "allow": [
       "Bash(headroom:*)",
       "Bash(~/.local/bin/headroom:*)",
-      "Bash($HOME/.local/bin/headroom:*)"
+      "Bash(~/.local/bin/headroom:*)",
+      "mcp__7b3584ea-366a-4ceb-ab38-dd238be9cc0a__ads_activate_entity",
+      "mcp__7b3584ea-366a-4ceb-ab38-dd238be9cc0a__ads_update_entity",
+      "mcp__7b3584ea-366a-4ceb-ab38-dd238be9cc0a__ads_create_campaign",
+      "mcp__7b3584ea-366a-4ceb-ab38-dd238be9cc0a__ads_create_ad_set",
+      "mcp__7b3584ea-366a-4ceb-ab38-dd238be9cc0a__ads_create_ad",
+      "mcp__chrome-devtools__evaluate_script",
+      "mcp__chrome-devtools",
+      "Bash(~/Documents/Gestao-Clinica/.venv/bin/python ~/Documents/Gestao-Clinica/build.py)",
+      "mcp__scheduled-tasks__create_scheduled_task",
+      "Edit(~/Developer/zap-claude/**)",
+      "Bash(go:*)",
+      "Bash(claude -p:*)",
+      "Bash(~/Developer/zap-claude/zap-claude:*)"
     ]
   },
   "hooks": {
@@ -12,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -n --rawfile content '$HOME/Documents/Segundo cérebro/00 Índice/Índice Mestre.md' '{hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:(\"# Segundo Cérebro (memória de longo prazo — lida automaticamente)\\n\\n\"+$content)}}' 2>/dev/null || true",
+            "command": "jq -n --rawfile content '~/Documents/Segundo cérebro/00 Índice/Índice Mestre.md' '{hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:(\"# Segundo Cérebro (memória de longo prazo — lida automaticamente)\\n\\n\"+$content)}}' 2>/dev/null || true",
             "timeout": 10,
             "statusMessage": "Lendo Segundo Cérebro..."
           }
@@ -23,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
+            "command": "~/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
             "timeout": 15
           }
         ]
@@ -35,7 +53,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
+            "command": "~/.local/share/uv/tools/headroom-ai/bin/python -m headroom.cli init hook ensure --profile init-user --marker headroom-init-claude",
             "timeout": 15
           }
         ]
@@ -45,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/bin/graphify hook-guard search"
+            "command": "~/.local/bin/graphify hook-guard search"
           }
         ]
       },
@@ -54,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.local/bin/graphify hook-guard read"
+            "command": "~/.local/bin/graphify hook-guard read"
           }
         ]
       }
@@ -65,7 +83,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node $HOME/Developer/Claude-Code-Remote/claude-hook-notify.js completed",
+            "command": "node ~/Developer/Claude-Code-Remote/claude-hook-notify.js completed",
             "timeout": 10
           }
         ]
@@ -77,7 +95,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node $HOME/Developer/Claude-Code-Remote/claude-hook-notify.js waiting",
+            "command": "node ~/Developer/Claude-Code-Remote/claude-hook-notify.js waiting",
             "timeout": 10
           }
         ]
@@ -88,7 +106,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/edvid-sync.sh",
+            "command": "~/.claude/hooks/edvid-sync.sh",
             "timeout": 60,
             "statusMessage": "Sincronizando edvid..."
           }
@@ -96,13 +114,96 @@
       }
     ]
   },
-  "theme": "dark",
   "enabledPlugins": {
     "claude-mem@thedotmack": true,
-    "code-review@claude-plugins-official": true
+    "code-review@claude-plugins-official": true,
+    "claude-seo@agricidaniel-claude-seo": true,
+    "superpowers@claude-plugins-official": true,
+    "claude-hud@claude-hud": true,
+    "dev-browser@dev-browser-marketplace": true,
+    "earshot@earshot": true,
+    "frontend-slides@frontend-slides": true,
+    "n8n-mcp-skills@n8n-mcp-skills": true,
+    "obsidian@obsidian-skills": true,
+    "planning-with-files@planning-with-files": true,
+    "rea-video@rea-video": true,
+    "oh-my-claudecode@omc": true,
+    "claude-ads@ai-marketing-hub-claude-ads": true
   },
-  "env": {
-    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787",
-    "ENABLE_TOOL_SEARCH": "true"
-  }
+  "extraKnownMarketplaces": {
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
+      }
+    },
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "dev-browser-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "SawyerHood/dev-browser"
+      }
+    },
+    "earshot": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot"
+      }
+    },
+    "frontend-slides": {
+      "source": {
+        "source": "github",
+        "repo": "zarazhangrui/frontend-slides"
+      }
+    },
+    "n8n-mcp-skills": {
+      "source": {
+        "source": "github",
+        "repo": "czlonkowski/n8n-skills"
+      }
+    },
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "obsidianmd/obsidian-skills"
+      }
+    },
+    "planning-with-files": {
+      "source": {
+        "source": "github",
+        "repo": "OthmanAdi/planning-with-files"
+      }
+    },
+    "rea-video": {
+      "source": {
+        "source": "github",
+        "repo": "JuneYaooo/rea-video"
+      }
+    },
+    "claude-code-workflows": {
+      "source": {
+        "source": "github",
+        "repo": "wshobson/agents"
+      }
+    },
+    "omc": {
+      "source": {
+        "source": "github",
+        "repo": "Yeachan-Heo/oh-my-claudecode"
+      }
+    },
+    "ai-marketing-hub-claude-ads": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-ads"
+      }
+    }
+  },
+  "theme": "dark",
+  "switchModelsOnFlag": true
 }
